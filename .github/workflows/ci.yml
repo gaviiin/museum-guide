@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure and build C++ engine
+        run: |
+          cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build cpp/build -j
+
+      - name: C++ tests
+        run: ctest --test-dir cpp/build --output-on-failure
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python tests
+        run: |
+          pip install numpy pytest
+          python -m pytest python/tests -v
+        env:
+          MGE_CLI: ${{ github.workspace }}/cpp/build/mge_cli
+
+      - name: Swift tests
+        run: swift test
