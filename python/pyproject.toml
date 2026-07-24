@@ -1,0 +1,21 @@
+[project]
+name = "museum-guide"
+version = "1.0.0"
+description = "Offline embedding, indexing, and evaluation pipeline for the on-device museum guide"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# mobileclip is installed from https://github.com/apple/ml-mobileclip
+ml = ["torch>=2.1", "coremltools>=8.0", "pillow>=10.0"]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["museum_guide"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
