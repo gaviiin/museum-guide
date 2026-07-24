@@ -1,0 +1,25 @@
+# build outputs
+cpp/build/
+.build/
+build/
+DerivedData/
+*.xcodeproj/
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# model weights and generated bundles
+checkpoints/
+models/
+*.gguf
+*.mlpackage
+*.mlmodelc
+index.bin
+metadata.json
+
+# misc
+.DS_Store
